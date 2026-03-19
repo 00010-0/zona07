@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZONA07</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --o:#ff5500;
+  --ob:rgba(255,85,0,0.08);
+  --w:#f2ede6;
+  --b:#080808;
+  --g:#111;
+  --g2:#191919;
+  --line:rgba(255,255,255,0.06);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--b);
+  color:var(--w);
+  font-family:'Syne',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─ CURSOR ─ */
+#cur{
+  position:fixed;
+  width:10px;height:10px;
+  background:var(--o);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,width .2s,height .2s,background .2s;
+  mix-blend-mode:difference;
+}
+#cur2{
+  position:fixed;
+  width:36px;height:36px;
+  border:1px solid var(--o);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .18s ease,width .25s,height .25s,opacity .2s;
+  opacity:.5;
+}
+body:hover #cur{opacity:1}
+
+/* ─ SCANLINES ─ */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,transparent 2px,
+    rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 4px
+  );
+  pointer-events:none;
+  z-index:998;
+}
+
+/* ─ NAV ─ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 44px;
+  mix-blend-mode:normal;
+}
+nav::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--line),transparent);
+}
+.logo{
+  font-family:'Black Ops One',sans-serif;
+  font-size:1.25rem;
+  letter-spacing:.18em;
+  color:var(--o);
+  text-decoration:none;
+}
+.logo em{color:rgba(242,237,230,.2);font-style:normal}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.35);
+  text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--o)}
+.nav-dot{width:6px;height:6px;background:var(--o);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ─ HERO ─ */
+.hero{
+  min-height:100svh;
+  display:grid;
+  grid-template-rows:1fr auto;
+  padding:0 44px 44px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* big BG text */
+.hero-bg-text{
+  position:absolute;
+  bottom:-60px;left:-10px;
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(10rem,22vw,20rem);
+  color:rgba(255,85,0,0.05);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+  letter-spacing:-.02em;
+}
+
+/* grid lines */
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 70% 80% at 50% 50%, black, transparent);
+}
+
+.hero-top{
+  display:flex;
+  align-items:flex-end;
+  padding-top:120px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-left{flex:1}
+
+.tag-row{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:20px;
+}
+.tag{
+  font-family:'DM Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--o);
+  background:var(--ob);
+  padding:5px 12px;
+  border:1px solid rgba(255,85,0,.2);
+}
+.tag-line{flex:1;max-width:60px;height:1px;background:var(--o);opacity:.4}
+
+h1{
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(4.5rem,11vw,9.5rem);
+  line-height:.92;
+  letter-spacing:.03em;
+}
+h1 .slash{color:var(--o);font-size:1.2em;line-height:.8}
+
+.hero-right{
+  width:320px;
+  padding-bottom:8px;
+  padding-left:40px;
+  position:relative;z-index:2;
+}
+.hero-desc{
+  font-size:.88rem;
+  line-height:1.85;
+  color:rgba(242,237,230,.45);
+  margin-bottom:28px;
+  font-weight:400;
+}
+.hero-desc strong{color:rgba(242,237,230,.9);font-weight:700}
+
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+
+.btn{
+  font-family:'DM Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  padding:12px 22px;
+  text-decoration:none;
+  transition:all .2s;
+  display:inline-block;
+}
+.btn-fill{
+  background:var(--o);
+  color:var(--b);
+  font-weight:700;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+}
+.btn-fill:hover{background:#ff7722;transform:translateY(-2px)}
+.btn-ghost{
+  color:rgba(242,237,230,.5);
+  border:1px solid rgba(255,255,255,.12);
+}
+.btn-ghost:hover{color:var(--o);border-color:var(--o)}
+
+/* ─ TICKER ─ */
+.ticker{
+  position:relative;z-index:2;
+  margin-top:32px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;
+  animation:tick 22s linear infinite;
+  gap:0;
+}
+.ticker-inner span{
+  font-family:'Black Ops One',sans-serif;
+  font-size:.8rem;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.15);
+  padding:0 28px;
+}
+.ticker-inner span.accent{color:var(--o);opacity:.6}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─ SECTIONS ─ */
+.section{padding:80px 44px;position:relative}
+.section::before{
+  content:'';
+  position:absolute;top:0;left:44px;right:44px;
+  height:1px;background:var(--line);
+}
+
+.s-label{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--o);
+  margin-bottom:40px;
+  display:flex;align-items:center;gap:14px;
+}
+.s-label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--o);opacity:.4}
+
+/* ─ STATS ROW ─ */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin-bottom:56px;
+}
+.stat{
+  background:var(--b);
+  padding:28px 24px;
+  transition:background .2s;
+}
+.stat:hover{background:var(--g)}
+.stat-n{
+  font-family:'Black Ops One',sans-serif;
+  font-size:2.6rem;
+  color:var(--o);
+  line-height:1;
+}
+.stat-l{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.3);
+  margin-top:6px;
+}
+
+/* ─ EVENTS COMPACT ─ */
+.events-list{display:flex;flex-direction:column;gap:1px}
+.ev{
+  display:grid;
+  grid-template-columns:56px 1fr auto;
+  align-items:center;
+  gap:24px;
+  padding:22px 24px;
+  background:var(--g);
+  border-left:3px solid transparent;
+  transition:all .2s;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+}
+.ev:hover{
+  background:var(--g2);
+  border-left-color:var(--o);
+}
+.ev-num{
+  font-family:'Black Ops One',sans-serif;
+  font-size:1.6rem;
+  color:rgba(255,85,0,.25);
+  line-height:1;
+}
+.ev:hover .ev-num{color:var(--o)}
+.ev-name{
+  font-family:'Black Ops One',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:.06em;
+  line-height:1.1;
+}
+.ev-sub{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.3);
+  margin-top:4px;
+}
+.ev-badge{
+  font-family:'DM Mono',monospace;
+  font-size:.6rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border:1px solid rgba(255,85,0,.3);
+  color:var(--o);
+  background:var(--ob);
+}
+
+/* ─ COPA FEATURE ─ */
+.copa-feature{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:2px;
+  margin-top:2px;
+}
+.copa-left{
+  background:var(--g);
+  padding:40px;
+  position:relative;
+  overflow:hidden;
+}
+.copa-left::before{
+  content:'07';
+  position:absolute;
+  right:-20px;bottom:-30px;
+  font-family:'Black Ops One',sans-serif;
+  font-size:12rem;
+  color:rgba(255,85,0,.04);
+  line-height:1;
+  pointer-events:none;
+}
+.copa-edition-label{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--o);
+  margin-bottom:14px;
+}
+.copa-title{
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:.95;
+  letter-spacing:.03em;
+  margin-bottom:20px;
+}
+.copa-body{
+  font-size:.85rem;
+  line-height:1.85;
+  color:rgba(242,237,230,.45);
+  max-width:360px;
+}
+.copa-body strong{color:rgba(242,237,230,.85)}
+
+.copa-right{
+  display:grid;
+  grid-template-rows:repeat(4,1fr);
+  gap:1px;
+}
+.copa-ed{
+  background:var(--g);
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:20px 28px;
+  border-left:2px solid transparent;
+  transition:all .22s;
+  cursor:pointer;
+}
+.copa-ed:hover,.copa-ed.on{
+  background:var(--g2);
+  border-left-color:var(--o);
+}
+.copa-ed-n{
+  font-family:'Black Ops One',sans-serif;
+  font-size:2rem;
+  color:rgba(255,85,0,.2);
+  min-width:52px;
+  transition:color .2s;
+}
+.copa-ed:hover .copa-ed-n,.copa-ed.on .copa-ed-n{color:var(--o)}
+.copa-ed-info h4{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.85rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.copa-ed-info p{
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.3);
+  margin-top:3px;
+}
+
+/* ─ CONTACT ─ */
+.contact-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:56px;
+  align-items:start;
+}
+.contact-h{
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  line-height:.95;
+  letter-spacing:.03em;
+  margin-bottom:20px;
+}
+.contact-h em{color:var(--o);font-style:normal}
+.contact-p{
+  font-size:.88rem;
+  line-height:1.8;
+  color:rgba(242,237,230,.4);
+  margin-bottom:28px;
+  max-width:380px;
+}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.s-chip{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  padding:9px 16px;
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(242,237,230,.45);
+  text-decoration:none;
+  transition:all .2s;
+}
+.s-chip:hover,.s-chip.hi{border-color:var(--o);color:var(--o)}
+
+.form{display:flex;flex-direction:column;gap:10px}
+.form-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{
+  background:var(--g);
+  border:1px solid rgba(255,255,255,.07);
+  color:var(--w);
+  font-family:'Syne',sans-serif;
+  font-size:.85rem;
+  padding:14px 16px;
+  outline:none;
+  width:100%;
+  transition:border-color .2s;
+  resize:none;
+}
+input::placeholder,textarea::placeholder{color:rgba(242,237,230,.2)}
+input:focus,textarea:focus{border-color:rgba(255,85,0,.4)}
+textarea{height:120px}
+
+/* ─ FOOTER ─ */
+footer{
+  padding:28px 44px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);
+  gap:16px;flex-wrap:wrap;
+}
+.f-logo{
+  font-family:'Black Ops One',sans-serif;
+  font-size:1rem;
+  letter-spacing:.2em;
+  color:var(--o);
+}
+footer p{
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(242,237,230,.18);
+}
+
+/* ─ GLITCH ─ */
+.glitch{
+  position:relative;
+  display:inline-block;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  font-family:'Black Ops One',sans-serif;
+  font-size:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+}
+.glitch::before{
+  color:var(--o);
+  animation:glitch-a 4s infinite steps(1);
+  clip-path:polygon(0 30%,100% 30%,100% 55%,0 55%);
+}
+.glitch::after{
+  color:#0af;
+  animation:glitch-b 4s .4s infinite steps(1);
+  clip-path:polygon(0 60%,100% 60%,100% 75%,0 75%);
+}
+@keyframes glitch-a{
+  0%,94%{transform:none;opacity:0}
+  95%{transform:translateX(-3px);opacity:.7}
+  97%{transform:translateX(2px);opacity:.7}
+  100%{transform:none;opacity:0}
+}
+@keyframes glitch-b{
+  0%,94%{transform:none;opacity:0}
+  95%{transform:translateX(3px);opacity:.6}
+  98%{transform:translateX(-1px);opacity:.6}
+  100%{transform:none;opacity:0}
+}
+
+/* ─ REVEAL ─ */
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ─ MOBILE ─ */
+@media(max-width:768px){
+  /* nav */
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+
+  /* hero */
+  .hero{padding:0 20px 32px}
+  .hero-top{flex-direction:column;align-items:flex-start;padding-top:90px}
+  .hero-right{width:100%;padding-left:0;padding-top:20px}
+  .hero-bg-text{font-size:38vw;bottom:-20px;left:-5px}
+  .cta-row{flex-direction:column;gap:8px}
+  .btn{width:100%;text-align:center}
+
+  /* sections */
+  .section{padding:56px 20px}
+
+  /* stats */
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 16px}
+  .stat-n{font-size:2rem}
+
+  /* events */
+  .ev{grid-template-columns:40px 1fr;gap:14px;padding:18px 16px}
+  .ev-badge{display:none}
+  .ev-num{font-size:1.2rem}
+  .ev-name{font-size:.95rem}
+
+  /* copa */
+  .copa-feature{grid-template-columns:1fr}
+  .copa-left{padding:28px 22px}
+  .copa-right{grid-template-rows:auto}
+  .copa-ed{padding:16px 20px}
+
+  /* contact */
+  .contact-h{font-size:2.4rem}
+
+  /* footer */
+  footer{flex-direction:column;text-align:center;padding:22px 20px;gap:10px}
+}
+
+/* ─ CONTACT CARDS MOBILE ─ */
+@media(max-width:600px){
+  /* contact link cards stack vertically */
+  .reveal[style*="grid-template-columns:1fr 1fr"]{
+    grid-template-columns:1fr !important;
+  }
+  /* contact cards: stack text and badge */
+  .reveal[style*="grid-template-columns:1fr 1fr"] a{
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:16px;
+  }
+  .reveal[style*="grid-template-columns:1fr 1fr"] a span{
+    margin-left:0 !important;
+    align-self:flex-start;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">ZONA<em>07</em></a>
+  <div class="nav-links">
+    <div class="nav-dot"></div>
+    <a href="#eventos">Eventos</a>
+    <a href="#copa">Copa Med.</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://www.instagram.com/zona07mallorca/" target="_blank" class="btn btn-fill" style="padding:9px 18px">Instagram</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">ZONA07</div>
+
+  <div class="hero-top">
+    <div class="hero-left">
+      <div class="tag-row">
+        <span class="tag">Hip Hop · Baleares</span>
+        <div class="tag-line"></div>
+      </div>
+      <h1>
+        <span class="glitch" data-text="ZONA">ZONA</span><br>
+        <span style="color:var(--o)">07</span><br>
+        <span style="font-size:.55em;color:rgba(242,237,230,.25);letter-spacing:.15em">MALLORCA</span>
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">
+        <strong>Organización de eventos de hip hop</strong> en las Islas Baleares.<br>
+        Antes LA ÍNSULA. Ahora Zona07.
+        Batallas, clasificatorias y la Copa Mediterránea.
+      </p>
+      <div class="cta-row">
+        <a href="#eventos" class="btn btn-fill">Ver eventos</a>
+        <a href="#contacto" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Copa Mediterránea</span><span class="accent">///</span>
+      <span>Hip Hop Baleares</span><span class="accent">///</span>
+      <span>Batalla de Gallos</span><span class="accent">///</span>
+      <span>Zona07 Mallorca</span><span class="accent">///</span>
+      <span>Freestyle</span><span class="accent">///</span>
+      <span>La Ínsula</span><span class="accent">///</span>
+      <span>Copa Mediterránea</span><span class="accent">///</span>
+      <span>Hip Hop Baleares</span><span class="accent">///</span>
+      <span>Batalla de Gallos</span><span class="accent">///</span>
+      <span>Zona07 Mallorca</span><span class="accent">///</span>
+      <span>Freestyle</span><span class="accent">///</span>
+      <span>La Ínsula</span><span class="accent">///</span>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTOS -->
+<section class="section" id="eventos">
+  <div class="s-label reveal">Historial de eventos</div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="stat-n">2.3K</div><div class="stat-l">Seguidores</div></div>
+    <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Eventos</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Ediciones Copa</div></div>
+    <div class="stat"><div class="stat-n">1</div><div class="stat-l">Isla, una escena</div></div>
+  </div>
+
+  <div class="events-list reveal">
+    <a class="ev" href="https://www.instagram.com/zona07mallorca/" target="_blank">
+      <div class="ev-num">01</div>
+      <div>
+        <div class="ev-name">4ª Regional Copa Mediterránea</div>
+        <div class="ev-sub">Mallorca · 2024 · Clasificatorias</div>
+      </div>
+      <div class="ev-badge">En curso</div>
+    </a>
+    <a class="ev" href="https://www.instagram.com/zona07mallorca/" target="_blank">
+      <div class="ev-num">02</div>
+      <div>
+        <div class="ev-name">Batalla Exhibición Segrelles</div>
+        <div class="ev-sub">Mallorca · 2024</div>
+      </div>
+      <div class="ev-badge">Exhibición</div>
+    </a>
+    <a class="ev" href="https://www.instagram.com/zona07mallorca/" target="_blank">
+      <div class="ev-num">03</div>
+      <div>
+        <div class="ev-name">3ª Regional Copa Mediterránea</div>
+        <div class="ev-sub">Mallorca · 2023 · Finalizada</div>
+      </div>
+      <div class="ev-badge">Finalizado</div>
+    </a>
+    <a class="ev" href="https://www.instagram.com/zona07mallorca/" target="_blank">
+      <div class="ev-num">04</div>
+      <div>
+        <div class="ev-name">2ª Regional Copa Mediterránea</div>
+        <div class="ev-sub">Mallorca · 2022 · Finalizada</div>
+      </div>
+      <div class="ev-badge">Finalizado</div>
+    </a>
+    <a class="ev" href="https://www.instagram.com/zona07mallorca/" target="_blank">
+      <div class="ev-num">05</div>
+      <div>
+        <div class="ev-name">1ª Regional Copa Mediterránea</div>
+        <div class="ev-sub">Mallorca · Edición inaugural</div>
+      </div>
+      <div class="ev-badge">Finalizado</div>
+    </a>
+  </div>
+</section>
+
+<!-- COPA -->
+<section class="section" id="copa">
+  <div class="s-label reveal">Competición principal</div>
+  <div class="copa-feature reveal">
+    <div class="copa-left">
+      <div class="copa-edition-label">4ª Edición · 2024</div>
+      <div class="copa-title">COPA<br>MEDITER<br>RÁNEA</div>
+      <p class="copa-body">
+        El torneo regional más importante de las Islas Baleares.
+        <strong>Clasificatorias por eliminación directa</strong>
+        que coronan al mejor MC de Mallorca y lo proyectan al circuito nacional de freestyle.
+      </p>
+      <br>
+      <a href="https://www.instagram.com/zona07mallorca/" target="_blank" class="btn btn-fill" style="margin-top:8px">Seguir en Instagram</a>
+    </div>
+    <div class="copa-right">
+      <div class="copa-ed on">
+        <div class="copa-ed-n">4ª</div>
+        <div class="copa-ed-info">
+          <h4>Copa Mediterránea</h4>
+          <p>2024 — En curso</p>
+        </div>
+      </div>
+      <div class="copa-ed">
+        <div class="copa-ed-n">3ª</div>
+        <div class="copa-ed-info">
+          <h4>Copa Mediterránea</h4>
+          <p>2023 — Finalizada</p>
+        </div>
+      </div>
+      <div class="copa-ed">
+        <div class="copa-ed-n">2ª</div>
+        <div class="copa-ed-info">
+          <h4>Copa Mediterránea</h4>
+          <p>2022 — Finalizada</p>
+        </div>
+      </div>
+      <div class="copa-ed">
+        <div class="copa-ed-n">1ª</div>
+        <div class="copa-ed-info">
+          <h4>Copa Mediterránea</h4>
+          <p>Edición inaugural — Finalizada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contacto">
+  <div class="s-label reveal">Únete a la escena</div>
+  <div class="reveal" style="background:var(--g);padding:40px;position:relative;overflow:hidden;margin-bottom:2px">
+    <div style="position:absolute;right:-10px;bottom:-40px;font-family:'Black Ops One',sans-serif;font-size:10rem;color:rgba(255,85,0,0.04);pointer-events:none;line-height:1">07</div>
+    <h2 class="contact-h" style="margin-bottom:12px">¿QUIERES<br><em>PARTICIPAR</em>?</h2>
+    <p class="contact-p" style="margin-bottom:0">Si eres MC, organizador o quieres patrocinar eventos de hip hop en Mallorca, contáctanos. Siempre buscamos nuevos talentos.</p>
+  </div>
+  <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+    <a href="https://www.instagram.com/zona07mallorca/" target="_blank"
+      style="background:var(--g2);padding:32px 36px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:inherit;border-left:3px solid transparent;transition:border-color .2s,background .2s"
+      onmouseenter="this.style.borderColor='var(--o)';this.style.background='#1d1d1d'"
+      onmouseleave="this.style.borderColor='transparent';this.style.background='var(--g2)'">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--o);margin-bottom:8px">Síguenos</div>
+        <div style="font-family:'Black Ops One',sans-serif;font-size:1.8rem;line-height:1;letter-spacing:.03em">@ZONA07MALLORCA</div>
+      </div>
+      <span style="font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border:1px solid rgba(255,85,0,.3);color:var(--o);white-space:nowrap;margin-left:20px">Instagram →</span>
+    </a>
+    <a href="https://chat.whatsapp.com/Bk14epvlQQV36T9wF5peM5?mode=gi_t" target="_blank"
+      style="background:var(--g2);padding:32px 36px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:inherit;border-left:3px solid transparent;transition:border-color .2s,background .2s"
+      onmouseenter="this.style.borderColor='#25d366';this.style.background='#1d1d1d'"
+      onmouseleave="this.style.borderColor='transparent';this.style.background='var(--g2)'">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:#25d366;margin-bottom:8px">Únete al grupo</div>
+        <div style="font-family:'Black Ops One',sans-serif;font-size:1.8rem;line-height:1;letter-spacing:.03em">GRUPO WHATSAPP</div>
+      </div>
+      <span style="font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border:1px solid rgba(37,211,102,.3);color:#25d366;white-space:nowrap;margin-left:20px">WhatsApp →</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">ZONA07</div>
+  <p>© 2024 — Hip Hop Baleares</p>
+  <p>Antes: LA ÍNSULA</p>
+</footer>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cur2.style.left=cx+'px';cur2.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.ev,.copa-ed,.stat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';cur2.style.width='50px';cur2.style.height='50px';cur2.style.opacity='.3'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur2.style.width='36px';cur2.style.height='36px';cur2.style.opacity='.5'});
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Copa edition toggle
+document.querySelectorAll('.copa-ed').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.copa-ed').forEach(e=>e.classList.remove('on'));
+    el.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
